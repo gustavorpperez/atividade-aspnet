@@ -1,14 +1,16 @@
+@model LognViewModel
+
 @{
     ViewData["Title"] = "Login";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/login.ss">
+    <link rel="stylesheet" href="~/css/login.css">
 }
 
 <header class="cabecalho">
-    <a href="../home/home.html">
-        <img src="../imgs/Logo Horizontal - branca.svg" alt="Logo do sistema Bibliotec">
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/imgs/Logo Horizontal - branca.svg" alt="Logo do sistema Bibliotec">
     </a>
 
     <nav class="navegacao">
@@ -18,13 +20,14 @@
 <main class="conteudo">
     <section class="login">
         <div class="login-cabecalho">
-            <img src="../imgs/Icone - Bibliotec.png" alt="Logo Bibliotec">
+            <img src="~/imgs/Icone - Bibliotec.png" alt="Logo Bibliotec">
 
             <h1>Bem vindo(a) à Bibliotec</h1>
             <p>Acesse sua conta para continuar</p>
         </div>
 
-        <form>
+        <form asp-controller="Login" asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
             <div class="campo">
                 <label for="email">E-mail</label>
                 <input type="email" id="email" placeholder="email@alunosenai.com">
@@ -33,7 +36,7 @@
             <div class="campo">
                 <label for="senha">Senha</label>
                 <div class="campo-senha">
-                    <input required type="password" id="senha" placeholder="************">
+                    <input asp-for="Senha" required type="password" id="senha" placeholder="************">
                     <button id="mostrar-senha" class="botao-olho">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -46,12 +49,16 @@
                 </div>
             </div>
 
-            <button class="botao-entrar">Entrar</button>
+            <button type="submit" class="botao-entrar">Entrar</button>
 
             <button class="botao-google">
-                <img src="../imgs/icone-google.svg" alt="Logo Google">
+                <img src="~/imgs/icone-google.svg" alt="Logo Google">
                 <span>Continuar com Google</span>
             </button>
         </form>
     </section>
 </main>
+
+@section Scripts {
+    <script src="~/js/login.js"></script>
+}

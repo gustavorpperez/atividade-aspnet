@@ -1,4 +1,5 @@
 using Bibliotec_MVC.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,26 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         builder.Configuration.GetConnectionString("ConexaoPadrao")
     )
 );
+
+//configura a autenticação utilizando cookies
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        // pagina para qual o usuario será direcionado caso não esteja autenticado.
+        options.LoginPath = "/Login?index";
+
+        // pagina para qual o usuario será direcionado ccaso não tenha permissão
+        options.AccessDeniedPath = "/Login/AcessoNegado";
+
+        // define o tempo de validade da altenticação
+        // inatividade
+        options.ExpireTimeSpan = TimeSpan.FromHours(2);
+
+        // renova a validade da autenticaçãi conforme a atividade do usurio
+        options.SlidingExpiration = true;
+
+    });
+    builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -24,13 +45,21 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+// a ordem é importante -> primeiro identifica o usuario, depois ve se ele tem permissão
+// primeiro UseAuthentications();
+// depois -> app.UseAuthorization();
+
+// verifica se o usuario possui permissão para acessar o recurso solicitado
+app.UseAuthentication();
+
+// verifica se o usuario possui permissão para acessar o recurso solcitado
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=login}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 
