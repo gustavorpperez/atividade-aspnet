@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using Bibliotec_MVC.Models;
+using Bibliotec_MVC___manha.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace Bibliotec_MVC.Data;
+namespace Bibliotec_MVC___manha.Data;
 
 public partial class AppDbContext : DbContext
 {
@@ -36,9 +36,9 @@ public partial class AppDbContext : DbContext
     {
         modelBuilder.Entity<Administrador>(entity =>
         {
-            entity.HasKey(e => e.IdAdministrador).HasName("PK__Administ__2B3E34A851031E28");
+            entity.HasKey(e => e.IdAdministrador).HasName("PK__Administ__2B3E34A86E90912F");
 
-            entity.HasIndex(e => e.NIF, "UQ__Administ__C7DEC3304D1EC8D4").IsUnique();
+            entity.HasIndex(e => e.NIF, "UQ__Administ__C7DEC3303A329F21").IsUnique();
 
             entity.Property(e => e.IdAdministrador).ValueGeneratedNever();
             entity.Property(e => e.NIF)
@@ -53,9 +53,9 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Aluno>(entity =>
         {
-            entity.HasKey(e => e.IdAluno).HasName("PK__Aluno__8092FCB3F9BB23D2");
+            entity.HasKey(e => e.IdAluno).HasName("PK__Aluno__8092FCB3B4313FD5");
 
-            entity.HasIndex(e => e.Matricula, "UQ__Aluno__0FB9FB4F997953CD").IsUnique();
+            entity.HasIndex(e => e.Matricula, "UQ__Aluno__0FB9FB4F30AF3102").IsUnique();
 
             entity.Property(e => e.IdAluno).ValueGeneratedNever();
             entity.Property(e => e.Celular)
@@ -81,7 +81,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Autor>(entity =>
         {
-            entity.HasKey(e => e.IdAutor).HasName("PK__Autor__DD33B0313F3C7AD8");
+            entity.HasKey(e => e.IdAutor).HasName("PK__Autor__DD33B03124781755");
 
             entity.Property(e => e.Nacionalidade)
                 .HasMaxLength(100)
@@ -93,7 +93,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Categoria>(entity =>
         {
-            entity.HasKey(e => e.IdCategoria).HasName("PK__Categori__A3C02A10D20DC804");
+            entity.HasKey(e => e.IdCategoria).HasName("PK__Categori__A3C02A10E7BB8C3E");
 
             entity.Property(e => e.Descricao)
                 .HasMaxLength(255)
@@ -105,7 +105,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Curso>(entity =>
         {
-            entity.HasKey(e => e.IdCurso).HasName("PK__Curso__085F27D6508D14D6");
+            entity.HasKey(e => e.IdCurso).HasName("PK__Curso__085F27D6CEBF7849");
 
             entity.Property(e => e.Descricao)
                 .HasMaxLength(255)
@@ -120,7 +120,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Favoritos>(entity =>
         {
-            entity.HasKey(e => e.IdFavorito).HasName("PK__Favorito__39DCEE50D882D473");
+            entity.HasKey(e => e.IdFavorito).HasName("PK__Favorito__39DCEE50A688D488");
 
             entity.HasIndex(e => new { e.IdAluno, e.IdLivro }, "UQ_Favorito").IsUnique();
 
@@ -141,7 +141,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Livro>(entity =>
         {
-            entity.HasKey(e => e.IdLivro).HasName("PK__Livro__3B69D85A506495B4");
+            entity.HasKey(e => e.IdLivro).HasName("PK__Livro__3B69D85AE2466F3B");
 
             entity.Property(e => e.CaminhoImagem)
                 .HasMaxLength(255)
@@ -188,7 +188,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Reserva>(entity =>
         {
-            entity.HasKey(e => e.IdReserva).HasName("PK__Reserva__0E49C69D54A9A320");
+            entity.HasKey(e => e.IdReserva).HasName("PK__Reserva__0E49C69DC8F08E34");
 
             entity.Property(e => e.Observacoes)
                 .HasMaxLength(500)
@@ -212,7 +212,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Status>(entity =>
         {
-            entity.HasKey(e => e.IdStatus).HasName("PK__Status__B450643AEAECC3FF");
+            entity.HasKey(e => e.IdStatus).HasName("PK__Status__B450643A973A8BE6");
 
             entity.Property(e => e.Descricao)
                 .HasMaxLength(50)
@@ -221,9 +221,9 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF97C51A1F4F");
+            entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF975F27DFB9");
 
-            entity.HasIndex(e => e.Email, "UQ__Usuario__A9D105345FF5ADC0").IsUnique();
+            entity.HasIndex(e => e.Email, "UQ__Usuario__A9D105341CFCC2C0").IsUnique();
 
             entity.Property(e => e.CaminhoFoto)
                 .HasMaxLength(255)

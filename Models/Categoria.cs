@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Bibliotec_MVC.Models;
+namespace Bibliotec_MVC___manha.Models;
 
 public partial class Categoria
 {

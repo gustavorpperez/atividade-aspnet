@@ -1,4 +1,6 @@
-@model LognViewModel
+
+@* O @model define qual classe será utilizada pela View *@
+@model LoginViewModel
 
 @{
     ViewData["Title"] = "Login";
@@ -14,7 +16,7 @@
     </a>
 
     <nav class="navegacao">
-        <a href="../home/home.html">Home</a>
+        <a asp-controller="Home" asp-action="Index">Home</a>
     </nav>
 </header>
 <main class="conteudo">
@@ -26,11 +28,20 @@
             <p>Acesse sua conta para continuar</p>
         </div>
 
+
         <form asp-controller="Login" asp-action="Index" method="post">
+
+            @* Exibe as mensagens de erro gerais do formulário *@
             <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+
             <div class="campo">
                 <label for="email">E-mail</label>
-                <input type="email" id="email" placeholder="email@alunosenai.com">
+
+                @* Vincula o campo de e-mail a propriedade Email do Model *@
+                <input asp-for="Email" type="email" id="email" placeholder="email@alunosenai.com">
+
+                @* Exibe mensagens de erro de validação específicas do campo Email *@
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
             </div>
 
             <div class="campo">
@@ -47,6 +58,7 @@
                         </svg>
                     </button>
                 </div>
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
             </div>
 
             <button type="submit" class="botao-entrar">Entrar</button>
@@ -56,6 +68,7 @@
                 <span>Continuar com Google</span>
             </button>
         </form>
+
     </section>
 </main>
 
